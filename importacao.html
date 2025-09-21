@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Importação de Documentos - Sistema de Saúde Pública</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/components.css">
+    <link rel="stylesheet" href="styles/import.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body class="bg-background text-foreground">
+    <div class="flex h-screen">
+        <!-- Sidebar -->
+        <aside class="w-64 bg-sidebar border-r border-sidebar-border">
+            <div class="p-6">
+                <div class="flex items-center space-x-2">
+                    <div class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
+                        <svg class="w-5 h-5 text-primary-foreground" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                    </div>
+                    <span class="text-xl font-bold text-sidebar-foreground">SaúdePública</span>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <ul class="space-y-1">
+                    <li><a href="dashboard.html" class="nav-item">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zM3 10a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H4a1 1 0 01-1-1v-6zM14 9a1 1 0 00-1 1v6a1 1 0 001 1h2a1 1 0 001-1v-6a1 1 0 00-1-1h-2z" />
+                            </svg>
+                            Dashboard
+                        </a></li>
+                    <li> <a href="importacao.html" class="nav-item ">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M3 17a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1v-2zM3.293 7.707A1 1 0 014 7h3V5a1 1 0 011-1h4a1 1 0 011 1v2h3a1 1 0 01.707 1.707l-5 5a1 1 0 01-1.414 0l-5-5z" />
+                            </svg>
+                            Importação
+                        </a></li>
+                    <li><a href="estados.html" class="nav-item">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M17.414 2.586a2 2 0 00-2.828 0L7 10.172V13h2.828l7.586-7.586a2 2 0 000-2.828z" />
+                                <path fill-rule="evenodd" d="M2 6a2 2 0 012-2h4a1 1 0 010 2H4v10h10v-4a1 1 0 112 0v4a2 2 0 01-2 2H4a2 2 0 01-2-2V6z" />
+                            </svg>
+                            Estados
+                        </a></li>
+                    <li><a href="hospitais.html" class="nav-item">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M10 2L3 7v11a2 2 0 002 2h10a2 2 0 002-2V7l-7-5z" />
+                                <path d="M8 11h4v2H8v-2zm0-4h4v2H8V7z" />
+                            </svg>
+                            Hospitais
+                        </a></li>
+                    <li><a href="medicos.html" class="nav-item">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M9 6a3 3 0 11-6 0 3 3 0 016 0zM17 6a3 3 0 11-6 0 3 3 0 016 0zM12.93 17c.046-.327.07-.66.07-1a6.97 6.97 0 00-1.5-4.33A5 5 0 0119 16v1h-6.07zM6 11a5 5 0 015 5v1H1v-1a5 5 0 015-5z"/>
+                            </svg>
+                            Médicos
+                        </a></li>
+                    <li><a href="pacientes.html" class="nav-item">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v3h8v-3zM6 8a2 2 0 11-4 0 2 2 0 014 0zM16 18v-3a5.972 5.972 0 00-.75-2.906A3.005 3.005 0 0119 15v3h-3zM4.75 12.094A5.973 5.973 0 004 15v3H1v-3a3 3 0 013.75-2.906z"/>
+                            </svg>
+                            Pacientes
+                        </a></li>
+                    <li><a href="cid10.html" class="nav-item">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M9 2a1 1 0 000 2h2a1 1 0 100-2H9z"/>
+                                <path fill-rule="evenodd" d="M4 5a2 2 0 012-2 3 3 0 003 3h2a3 3 0 003-3 2 2 0 012 2v11a2 2 0 01-2 2H6a2 2 0 01-2-2V5zm3 4a1 1 0 000 2h.01a1 1 0 100-2H7zm3 0a1 1 0 000 2h3a1 1 0 100-2h-3zm-3 4a1 1 0 100 2h.01a1 1 0 100-2H7zm3 0a1 1 0 100 2h3a1 1 0 100-2h-3z"/>
+                            </svg>
+                            CID-10
+                        </a></li>
+
+
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 overflow-y-auto">
+            <!-- Header -->
+            <header class="bg-card border-b border-border p-6">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h1 class="text-2xl font-bold text-foreground">Importação de Documentos</h1>
+                        <p class="text-muted-foreground mt-1">Gerencie a ingestão de documentos médicos no sistema</p>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <div class="flex items-center space-x-2">
+                            <div class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
+                            <span class="text-sm text-muted-foreground">Sistema Online</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Content -->
+            <div class="p-6 space-y-6">
+                <!-- Upload Section -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- Manual Upload -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">Upload Manual</h3>
+                            <p class="card-description">Faça upload de arquivos individuais ou em lote</p>
+                        </div>
+                        <div class="card-content">
+                            <div class="upload-zone" id="uploadZone">
+                                <div class="upload-content">
+                                    <svg class="w-12 h-12 text-muted-foreground mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+                                    </svg>
+                                    <p class="text-lg font-medium mb-2">Arraste arquivos aqui ou clique para selecionar</p>
+                                    <p class="text-sm text-muted-foreground mb-4">Suporte para Excel, XML, HL7, FHIR</p>
+                                    <button class="btn btn-primary" id="selectFilesBtn">Selecionar Arquivos</button>
+                                    <input type="file" id="fileInput" multiple accept=".xlsx,.xls,.xml,.hl7,.json" style="display: none;">
+                                </div>
+                            </div>
+
+                            <!-- File Types -->
+                            <div class="file-types mt-4">
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="file-type-badge excel">
+                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                                            <path d="M4 3a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V5a2 2 0 00-2-2H4z" />
+                                        </svg>
+                                        Excel
+                                    </span>
+                                    <span class="file-type-badge xml">
+                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                                            <path d="M4 3a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V5a2 2 0 00-2-2H4z" />
+                                        </svg>
+                                        XML
+                                    </span>
+                                    <span class="file-type-badge hl7">
+                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                                            <path d="M4 3a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V5a2 2 0 00-2-2H4z" />
+                                        </svg>
+                                        HL7
+                                    </span>
+                                    <span class="file-type-badge fhir">
+                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                                            <path d="M4 3a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V5a2 2 0 00-2-2H4z" />
+                                        </svg>
+                                        FHIR
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Automatic Connection -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">Conexão Automática</h3>
+                            <p class="card-description">Configure integrações com sistemas externos</p>
+                        </div>
+                        <div class="card-content space-y-4">
+                            <div class="connection-item">
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center space-x-3">
+                                        <div class="w-10 h-10 bg-blue-500 rounded-lg flex items-center justify-center">
+                                            <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                                <path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4z" />
+                                            </svg>
+                                        </div>
+                                        <div>
+                                            <p class="font-medium">API Hospitalar</p>
+                                            <p class="text-sm text-muted-foreground">Integração com sistemas hospitalares</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center space-x-2">
+                                        <div class="w-2 h-2 bg-green-500 rounded-full"></div>
+                                        <span class="text-sm text-green-500">Conectado</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="connection-item">
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center space-x-3">
+                                        <div class="w-10 h-10 bg-purple-500 rounded-lg flex items-center justify-center">
+                                            <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                                <path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4z" />
+                                            </svg>
+                                        </div>
+                                        <div>
+                                            <p class="font-medium">Kafka Queue</p>
+                                            <p class="text-sm text-muted-foreground">Fila de mensagens em tempo real</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center space-x-2">
+                                        <div class="w-2 h-2 bg-yellow-500 rounded-full"></div>
+                                        <span class="text-sm text-yellow-500">Configurando</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button class="btn btn-outline w-full">
+                                <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+                                </svg>
+                                Adicionar Conexão
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Processing Queue -->
+                <div class="card">
+                    <div class="card-header">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <h3 class="card-title">Fila de Processamento</h3>
+                                <p class="card-description">Status em tempo real dos documentos</p>
+                            </div>
+                            <div class="flex items-center space-x-4">
+                                <div class="flex items-center space-x-2">
+                                    <div class="w-2 h-2 bg-blue-500 rounded-full animate-pulse"></div>
+                                    <span class="text-sm text-muted-foreground">Processando: <span id="processingCount">3</span></span>
+                                </div>
+                                <button class="btn btn-outline btn-sm" id="refreshQueue">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <div class="processing-queue" id="processingQueue">
+                            <!-- Queue items will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Real-time Chart and Logs -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- Ingestion Chart -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">Ingestão em Tempo Real</h3>
+                            <p class="card-description">Documentos processados por minuto</p>
+                        </div>
+                        <div class="card-content">
+                            <canvas id="ingestionChart" width="400" height="200"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Logs -->
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <h3 class="card-title">Logs Detalhados</h3>
+                                    <p class="card-description">Histórico de processamento</p>
+                                </div>
+                                <button class="btn btn-outline btn-sm" id="clearLogs">Limpar</button>
+                            </div>
+                        </div>
+                        <div class="card-content">
+                            <div class="logs-container" id="logsContainer">
+                                <!-- Logs will be populated by JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="scripts/import.js"></script>
+</body>
+
+</html>

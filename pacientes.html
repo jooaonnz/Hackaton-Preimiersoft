@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pacientes - Sistema de Saúde Pública</title>
+  <link rel="stylesheet" href="styles/main.css">
+  <link rel="stylesheet" href="styles/components.css">
+  <link rel="stylesheet" href="styles/pacientes.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+  <div class="flex h-screen bg-background">
+    <!-- Sidebar -->
+    <aside class="w-64 bg-sidebar border-r border-sidebar-border">
+      <div class="p-6">
+        <div class="flex items-center space-x-2">
+          <div class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
+            <svg class="w-5 h-5 text-primary-foreground" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <span class="text-xl font-bold text-sidebar-foreground">SaúdePública</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <ul class="space-y-1">
+          <li><a href="dashboard.html" class="nav-item">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zM3 10a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H4a1 1 0 01-1-1v-6zM14 9a1 1 0 00-1 1v6a1 1 0 001 1h2a1 1 0 001-1v-6a1 1 0 00-1-1h-2z" />
+              </svg>
+              Dashboard
+            </a></li>
+          <li><a href="importacao.html" class="nav-item">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M3 17a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1v-2zM3.293 7.707A1 1 0 014 7h3V5a1 1 0 011-1h4a1 1 0 011 1v2h3a1 1 0 01.707 1.707l-5 5a1 1 0 01-1.414 0l-5-5z" />
+              </svg>
+              Importação
+            </a></li>
+          <li><a href="estados.html" class="nav-item">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M17.414 2.586a2 2 0 00-2.828 0L7 10.172V13h2.828l7.586-7.586a2 2 0 000-2.828z" />
+                <path fill-rule="evenodd" d="M2 6a2 2 0 012-2h4a1 1 0 010 2H4v10h10v-4a1 1 0 112 0v4a2 2 0 01-2 2H4a2 2 0 01-2-2V6z" />
+              </svg>
+              Estados
+            </a></li>
+          <li><a href="hospitais.html" class="nav-item">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M10 2L3 7v11a2 2 0 002 2h10a2 2 0 002-2V7l-7-5z" />
+                <path d="M8 11h4v2H8v-2zm0-4h4v2H8V7z" />
+              </svg>
+              Hospitais
+            </a></li>
+          <li><a href="medicos.html" class="nav-item">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M9 6a3 3 0 11-6 0 3 3 0 016 0zM17 6a3 3 0 11-6 0 3 3 0 016 0zM12.93 17c.046-.327.07-.66.07-1a6.97 6.97 0 00-1.5-4.33A5 5 0 0119 16v1h-6.07zM6 11a5 5 0 015 5v1H1v-1a5 5 0 015-5z" />
+              </svg>
+              Médicos
+            </a></li>
+          <li><a href="pacientes.html" class="nav-item active">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v3h8v-3zM6 8a2 2 0 11-4 0 2 2 0 014 0zM16 18v-3a5.972 5.972 0 00-.75-2.906A3.005 3.005 0 0119 15v3h-3zM4.75 12.094A5.973 5.973 0 004 15v3H1v-3a3 3 0 013.75-2.906z" />
+              </svg>
+              Pacientes
+            </a></li>
+          <li><a href="cid10.html" class="nav-item">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M9 2a1 1 0 000 2h2a1 1 0 100-2H9z" />
+                <path fill-rule="evenodd" d="M4 5a2 2 0 012-2 3 3 0 003 3h2a3 3 0 003-3 2 2 0 012 2v11a2 2 0 01-2 2H6a2 2 0 01-2-2V5zm3 4a1 1 0 000 2h.01a1 1 0 100-2H7zm3 0a1 1 0 000 2h3a1 1 0 100-2h-3zm-3 4a1 1 0 100 2h.01a1 1 0 100-2H7zm3 0a1 1 0 100 2h3a1 1 0 100-2h-3z" />
+              </svg>
+              CID-10
+            </a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <div class="flex-1 flex flex-col overflow-hidden">
+      <!-- Header -->
+      <header class="header">
+        <div class="header-content">
+          <div>
+            <h1 class="text-2xl font-bold text-foreground mb-2">Pacientes</h1>
+            <p class="text-muted-foreground">Gerenciamento de pacientes e histórico médico</p>
+          </div>
+          <div class="flex gap-2">
+            <button class="btn btn-outline">
+              <svg class="h-4 w-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+              </svg>
+              Importar
+            </button>
+            <button class="btn btn-primary">
+              <svg class="h-4 w-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+              </svg>
+              Novo Paciente
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="main-content">
+        <div class="flex flex-col lg:flex-row gap-6 mb-6">
+          <!-- Left Column - Stats and Filters -->
+          <div class="lg:w-1/4 space-y-6">
+            <!-- Stats Cards -->
+            <div class="flex flex-wrap gap-4">
+              <div class="flex-1 min-w-[150px] card bg-primary-gradient">
+                <div class="card-content p-4">
+                  <div class="flex items-center justify-between">
+                    <svg class="h-4 w-4 text-primary-foreground" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
+                    </svg>
+                    <div class="text-right">
+                      <p class="text-2xl font-bold total-patients text-white">0</p>
+                      <p class="text-xs text-primary-foreground">Total</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="flex-1 min-w-[150px] card bg-red-gradient">
+                <div class="card-content p-4">
+                  <div class="flex items-center justify-between">
+                    <svg class="h-4 w-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                    </svg>
+                    <div class="text-right">
+                      <p class="text-2xl font-bold internados text-white">0</p>
+                      <p class="text-xs text-white">Internados</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="flex-1 min-w-[150px] card bg-blue-gradient">
+                <div class="card-content p-4">
+                  <div class="flex items-center justify-between">
+                    <svg class="h-4 w-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                    </svg>
+                    <div class="text-right">
+                      <p class="text-2xl font-bold ambulatorio text-white">0</p>
+                      <p class="text-xs text-white">Ambulatório</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="flex-1 min-w-[150px] card bg-green-gradient">
+                <div class="card-content p-4">
+                  <div class="flex items-center justify-between">
+                    <svg class="h-4 w-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                    </svg>
+                    <div class="text-right">
+                      <p class="text-2xl font-bold alta text-white">0</p>
+                      <p class="text-xs text-white">Alta</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Filters -->
+            <div class="card">
+              <div class="card-header cursor-pointer" onclick="toggleFilters()">
+                <div class="flex items-center justify-between">
+                  <h3 class="card-title">Filtros</h3>
+                  <svg class="w-5 h-5 transform transition-transform duration-200" id="filterArrow" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                  </svg>
+                </div>
+              </div>
+              <div class="card-content space-y-4 hidden" id="filterContent">
+                <div class="relative">
+                  <svg class="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                  </svg>
+                  <input type="text" id="searchInput" placeholder="Buscar por nome, CPF..." class="input pl-10 w-full">
+                </div>
+                <div>
+                  <label class="text-sm font-medium mb-1 block">Status</label>
+                  <select id="statusFilter" class="select w-full">
+                    <option value="all">Todos os status</option>
+                    <option value="internado">Internado</option>
+                    <option value="ambulatorio">Ambulatório</option>
+                    <option value="alta">Alta</option>
+                    <option value="transferencia">Transferência</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="text-sm font-medium mb-1 block">Estado</label>
+                  <select id="stateFilter" class="select w-full">
+                    <option value="all">Todos os estados</option>
+                    <option value="SP">São Paulo</option>
+                    <option value="RJ">Rio de Janeiro</option>
+                    <option value="MG">Minas Gerais</option>
+                    <option value="BA">Bahia</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="text-sm font-medium mb-1 block">CID-10</label>
+                  <select id="cidFilter" class="select w-full">
+                    <option value="all">Todos os CIDs</option>
+                    <option value="J44.1">J44.1 - DPOC</option>
+                    <option value="I25.9">I25.9 - Doença isquêmica</option>
+                    <option value="E11.9">E11.9 - Diabetes tipo 2</option>
+                    <option value="I10">I10 - Hipertensão</option>
+                    <option value="N18.6">N18.6 - Doença renal</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <script>
+              function toggleFilters() {
+                const content = document.getElementById('filterContent');
+                const arrow = document.getElementById('filterArrow');
+                content.classList.toggle('hidden');
+                arrow.classList.toggle('rotate-180');
+              }
+            </script>
+          </div>
+
+          <!-- Right Column - Patients Table -->
+          <div class="lg:w-3/4">
+            <div class="card">
+              <div class="card-header">
+                <div class="flex justify-between items-center">
+                  <div>
+                    <h3 class="card-title">Lista de Pacientes</h3>
+                    <p class="card-description patients-count">0 pacientes encontrados</p>
+                  </div>
+                  <div class="flex gap-2">
+                    <button class="btn btn-outline btn-sm">
+                      <svg class="h-4 w-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                      </svg>
+                      Exportar
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <div class="card-content">
+                <div class="table-container">
+                  <table class="data-table">
+                    <thead>
+                      <tr>
+                        <th>Paciente</th>
+                        <th>CPF</th>
+                        <th>Localização</th>
+                        <th>Hospital Atual</th>
+                        <th>CID-10</th>
+                        <th>Status</th>
+                        <th>Data Admissão</th>
+                        <th>Ações</th>
+                      </tr>
+                    </thead>
+                    <tbody id="patientsTableBody">
+                      <!-- Table content will be dynamically populated -->
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="scripts/pacientes.js"></script>
+</body>
+
+</html>

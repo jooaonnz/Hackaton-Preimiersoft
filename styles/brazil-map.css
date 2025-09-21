@@ -1,0 +1,67 @@
+/* Estilização do Mapa do Brasil */
+brazil-component {
+  --brazil-bg-color: #e5e7eb;
+  --brazil-bg-hover-color: #3b82f6;
+  --brazil-stroke-color: #ffffff;
+  --brazil-stroke-hover-color: #ffffff;
+  --brazil-acronym-color: #374151;
+  --brazil-acronym-hover-color: #ffffff;
+  --brazil-acronym-font-family: "Inter", sans-serif;
+  width: 100%;
+  height: 400px;
+  display: block;
+  margin: 0 auto;
+}
+
+/* Personalização do container de informações do estado */
+#estadoInfo {
+  background-color: #f9fafb;
+  border-radius: 0.5rem;
+  padding: 1rem;
+  margin-top: 1rem;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+#estadoInfo h4 {
+  color: #111827;
+  margin-bottom: 1rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+#estadoInfo .grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+#estadoInfo p {
+  margin: 0;
+}
+
+#estadoInfo .font-medium {
+  color: #4b5563;
+}
+
+/* Estilos para hover nos estados */
+brazil-component svg path:hover {
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+}
+
+/* Responsividade do mapa */
+@media (max-width: 768px) {
+  brazil-component {
+    height: 300px;
+  }
+}
+
+@media (max-width: 640px) {
+  brazil-component {
+    height: 250px;
+  }
+
+  #estadoInfo .grid {
+    grid-template-columns: 1fr;
+  }
+}

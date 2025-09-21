@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - Sistema de Saúde</title>
+  <link rel="stylesheet" href="styles/main.css">
+  <link rel="stylesheet" href="styles/components.css">
+  <link rel="stylesheet" href="styles/dashboard.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    brazil-component {
+      --brazil-bg-color: #e0e0e0;
+      --brazil-bg-hover-color: #3b82f6;
+      --brazil-stroke-color: #333;
+      --brazil-stroke-hover-color: #ffffff;
+      --brazil-acronym-color: #000;
+      --brazil-acronym-hover-color: #fff;
+      --brazil-acronym-font-family: "Inter", sans-serif;
+      width: 100%;
+      height: 100%;
+      min-height: 400px;
+      display: block;
+    }
+
+    #map-container {
+      height: 400px;
+      width: 100%;
+      position: relative;
+    }
+
+    .card {
+      background: white;
+      border-radius: 0.5rem;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+      margin-bottom: 1rem;
+    }
+
+    .card-header {
+      padding: 1rem;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .card-title {
+      font-size: 1.125rem;
+      font-weight: 600;
+      color: #111827;
+    }
+
+    .grid {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .grid-cols-1 {
+      grid-template-columns: 1fr;
+    }
+
+    @media (min-width: 768px) {
+      .md\:grid-cols-4 {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .lg\:grid-cols-2 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .stat-card {
+      padding: 1rem;
+    }
+
+    .stat-icon {
+      width: 2rem;
+      height: 2rem;
+      margin-right: 0.5rem;
+    }
+
+    .stat-value {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #111827;
+    }
+
+    .stat-label {
+      font-size: 0.875rem;
+      color: #6b7280;
+    }
+  </style>
+</head>
+
+<body class="bg-gray-100">
+  <div class="container mx-auto p-6">
+    <div class="mb-6">
+      <h1 class="text-2xl font-bold text-gray-900">Dashboard</h1>
+      <p class="text-gray-600">Visão geral do sistema de saúde</p>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="grid md:grid-cols-4 gap-4 mb-6">
+      <div class="card stat-card">
+        <div class="flex items-center">
+          <svg class="stat-icon text-blue-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+          </svg>
+          <div>
+            <div class="stat-value" id="totalPacientes">0</div>
+            <div class="stat-label">Pacientes</div>
+          </div>
+        </div>
+      </div>
+      <div class="card stat-card">
+        <div class="flex items-center">
+          <svg class="stat-icon text-green-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2M12 3a4 4 0 100 8 4 4 0 000-8z" />
+          </svg>
+          <div>
+            <div class="stat-value" id="totalMedicos">0</div>
+            <div class="stat-label">Médicos</div>
+          </div>
+        </div>
+      </div>
+      <div class="card stat-card">
+        <div class="flex items-center">
+          <svg class="stat-icon text-yellow-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+          </svg>
+          <div>
+            <div class="stat-value" id="totalHospitais">0</div>
+            <div class="stat-label">Hospitais</div>
+          </div>
+        </div>
+      </div>
+      <div class="card stat-card">
+        <div class="flex items-center">
+          <svg class="stat-icon text-purple-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+          </svg>
+          <div>
+            <div class="stat-value" id="totalAtendimentos">0</div>
+            <div class="stat-label">Atendimentos</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mapa e Gráficos -->
+    <div class="grid lg:grid-cols-2 gap-6">
+      <!-- Mapa do Brasil -->
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">Distribuição por Estado</h3>
+        </div>
+        <div class="p-4">
+          <div id="map-container">
+            <brazil-component id="brazilMap"></brazil-component>
+          </div>
+          <div id="estadoInfo" class="mt-4 p-4 bg-gray-50 rounded-lg">
+            <p class="text-lg font-semibold text-center">Selecione um estado para ver detalhes</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Gráfico de Atendimentos -->
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">Atendimentos por Especialidade</h3>
+        </div>
+        <div class="p-4">
+          <canvas id="atendimentosChart"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- Últimos Atendimentos e CIDs -->
+    <div class="grid lg:grid-cols-2 gap-6 mt-6">
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">Últimos Atendimentos</h3>
+        </div>
+        <div class="p-4">
+          <table class="min-w-full">
+            <thead>
+              <tr>
+                <th class="text-left">Paciente</th>
+                <th class="text-left">Médico</th>
+                <th class="text-left">Especialidade</th>
+                <th class="text-left">Data</th>
+              </tr>
+            </thead>
+            <tbody id="ultimosAtendimentosTable"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">CIDs mais Comuns</h3>
+        </div>
+        <div class="p-4">
+          <canvas id="cidsChart"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script type="module" src="./node_modules/brazil-map/dist/brazil-map.umd.min.js"></script>
+  <script>
+    // Dados simulados
+    const dadosEstados = {
+      SP: { pacientes: 15000, medicos: 3000, hospitais: 250, atendimentos: 45000 },
+      RJ: { pacientes: 8000, medicos: 1800, hospitais: 150, atendimentos: 25000 },
+      MG: { pacientes: 7000, medicos: 1500, hospitais: 120, atendimentos: 20000 },
+    };
+
+    // Event listener para quando o DOM estiver carregado
+    document.addEventListener('DOMContentLoaded', () => {
+      // Configurando o evento de clique no mapa
+      const brazilMap = document.querySelector('#brazilMap');
+      if (brazilMap) {
+        brazilMap.addEventListener('onStateSelected', (event) => {
+          const state = event.detail;
+          updateEstadoInfo(state);
+        });
+      }
+
+      // Inicializar estatísticas
+      updateStats();
+
+      // Inicializar gráficos
+      createCharts();
+
+      // Preencher tabela de atendimentos
+      populateAtendimentosTable();
+    });
+
+    function updateEstadoInfo(estado) {
+      const dados = dadosEstados[estado] || {
+        pacientes: 0,
+        medicos: 0,
+        hospitais: 0,
+        atendimentos: 0
+      };
+
+      const estadoInfo = document.getElementById('estadoInfo');
+      estadoInfo.innerHTML = `
+                <h4 class="text-lg font-semibold mb-4">Estado: ${estado}</h4>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <p class="font-medium">Pacientes:</p>
+                        <p>${dados.pacientes.toLocaleString()}</p>
+                    </div>
+                    <div>
+                        <p class="font-medium">Médicos:</p>
+                        <p>${dados.medicos.toLocaleString()}</p>
+                    </div>
+                    <div>
+                        <p class="font-medium">Hospitais:</p>
+                        <p>${dados.hospitais.toLocaleString()}</p>
+                    </div>
+                    <div>
+                        <p class="font-medium">Atendimentos:</p>
+                        <p>${dados.atendimentos.toLocaleString()}</p>
+                    </div>
+                </div>
+            `;
+    }
+
+    function updateStats() {
+      const totals = Object.values(dadosEstados).reduce((acc, curr) => ({
+        pacientes: acc.pacientes + curr.pacientes,
+        medicos: acc.medicos + curr.medicos,
+        hospitais: acc.hospitais + curr.hospitais,
+        atendimentos: acc.atendimentos + curr.atendimentos
+      }), { pacientes: 0, medicos: 0, hospitais: 0, atendimentos: 0 });
+
+      document.getElementById('totalPacientes').textContent = totals.pacientes.toLocaleString();
+      document.getElementById('totalMedicos').textContent = totals.medicos.toLocaleString();
+      document.getElementById('totalHospitais').textContent = totals.hospitais.toLocaleString();
+      document.getElementById('totalAtendimentos').textContent = totals.atendimentos.toLocaleString();
+    }
+
+    function createCharts() {
+      // Gráfico de Atendimentos por Especialidade
+      const atendimentosCtx = document.getElementById('atendimentosChart').getContext('2d');
+      new Chart(atendimentosCtx, {
+        type: 'bar',
+        data: {
+          labels: ['Cardiologia', 'Pediatria', 'Ortopedia', 'Neurologia', 'Dermatologia'],
+          datasets: [{
+            label: 'Atendimentos',
+            data: [1200, 950, 800, 650, 500],
+            backgroundColor: [
+              'rgba(54, 162, 235, 0.5)',
+              'rgba(255, 99, 132, 0.5)',
+              'rgba(255, 206, 86, 0.5)',
+              'rgba(75, 192, 192, 0.5)',
+              'rgba(153, 102, 255, 0.5)'
+            ],
+            borderColor: [
+              'rgba(54, 162, 235, 1)',
+              'rgba(255, 99, 132, 1)',
+              'rgba(255, 206, 86, 1)',
+              'rgba(75, 192, 192, 1)',
+              'rgba(153, 102, 255, 1)'
+            ],
+            borderWidth: 1
+          }]
+        },
+        options: {
+          responsive: true,
+          scales: {
+            y: {
+              beginAtZero: true
+            }
+          }
+        }
+      });
+
+      // Gráfico de CIDs mais comuns
+      const cidsCtx = document.getElementById('cidsChart').getContext('2d');
+      new Chart(cidsCtx, {
+        type: 'doughnut',
+        data: {
+          labels: ['Hipertensão', 'Diabetes', 'Asma', 'Artrite', 'Depressão'],
+          datasets: [{
+            data: [300, 250, 200, 150, 100],
+            backgroundColor: [
+              'rgba(255, 99, 132, 0.5)',
+              'rgba(54, 162, 235, 0.5)',
+              'rgba(255, 206, 86, 0.5)',
+              'rgba(75, 192, 192, 0.5)',
+              'rgba(153, 102, 255, 0.5)'
+            ],
+            borderColor: [
+              'rgba(255, 99, 132, 1)',
+              'rgba(54, 162, 235, 1)',
+              'rgba(255, 206, 86, 1)',
+              'rgba(75, 192, 192, 1)',
+              'rgba(153, 102, 255, 1)'
+            ],
+            borderWidth: 1
+          }]
+        },
+        options: {
+          responsive: true,
+          plugins: {
+            legend: {
+              position: 'right'
+            }
+          }
+        }
+      });
+    }
+
+    function populateAtendimentosTable() {
+      const atendimentos = [
+        { paciente: 'João Silva', medico: 'Dra. Maria Santos', especialidade: 'Cardiologia', data: '20/09/2025' },
+        { paciente: 'Ana Oliveira', medico: 'Dr. Carlos Lima', especialidade: 'Pediatria', data: '20/09/2025' },
+        { paciente: 'Pedro Costa', medico: 'Dra. Juliana Mendes', especialidade: 'Ortopedia', data: '19/09/2025' },
+        { paciente: 'Mariana Santos', medico: 'Dr. Roberto Alves', especialidade: 'Neurologia', data: '19/09/2025' }
+      ];
+
+      const tbody = document.getElementById('ultimosAtendimentosTable');
+      tbody.innerHTML = atendimentos.map(a => `
+                <tr>
+                    <td class="py-2">${a.paciente}</td>
+                    <td class="py-2">${a.medico}</td>
+                    <td class="py-2">${a.especialidade}</td>
+                    <td class="py-2">${a.data}</td>
+                </tr>
+            `).join('');
+    }
+  </script>
+</body>
+
+</html>

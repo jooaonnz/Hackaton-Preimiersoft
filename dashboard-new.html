@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - Sistema de Saúde</title>
+  <link rel="stylesheet" href="styles/main.css">
+  <link rel="stylesheet" href="styles/components.css">
+  <link rel="stylesheet" href="styles/dashboard.css">
+  <link rel="stylesheet" href="styles/brazil-map.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+  <div class="flex h-screen bg-background">
+    <!-- Sidebar -->
+    <aside class="w-64 bg-sidebar border-r border-sidebar-border">
+      <div class="p-6">
+        <div class="flex items-center space-x-2">
+          <div class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
+            <svg class="w-5 h-5 text-primary-foreground" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <span class="text-xl font-bold text-sidebar-foreground">SaúdePública</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <ul class="space-y-1">
+          <li><a href="dashboard.html" class="nav-item active">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zM3 10a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H4a1 1 0 01-1-1v-6zM14 9a1 1 0 00-1 1v6a1 1 0 001 1h2a1 1 0 001-1v-6a1 1 0 00-1-1h-2z" />
+              </svg>
+              Dashboard
+            </a></li>
+          <!-- Outros itens do menu -->
+        </ul>
+      </nav>
+    </aside>
+
+    <div class="flex-1 flex flex-col overflow-hidden">
+      <!-- Header -->
+      <header class="header">
+        <div class="header-content">
+          <div>
+            <h1 class="text-2xl font-bold text-foreground mb-2">Dashboard</h1>
+            <p class="text-muted-foreground">Visão geral do sistema de saúde</p>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="flex-1 overflow-y-auto p-6">
+        <!-- Stats Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+          <!-- Cards de estatísticas aqui... -->
+        </div>
+
+        <!-- Mapa e Gráficos -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+          <!-- Mapa do Brasil -->
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Distribuição por Estado</h3>
+            </div>
+            <div class="card-content p-4">
+              <div id="map-container">
+                <brazil-component id="brazilMap"></brazil-component>
+              </div>
+              <div id="estadoInfo" class="mt-4 text-center">
+                <p class="text-lg font-semibold">Selecione um estado para ver detalhes</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Gráfico de Atendimentos -->
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Atendimentos por Especialidade</h3>
+            </div>
+            <div class="card-content p-4">
+              <canvas id="atendimentosChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Outros conteúdos... -->
+      </main>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script type="module">
+    // Importando o componente do mapa
+    import 'https://cdn.jsdelivr.net/npm/brazil-map/dist/brazil-map.umd.min.js';
+
+    // Event listener para quando o DOM estiver carregado
+    document.addEventListener('DOMContentLoaded', () => {
+      // Configurando o evento de clique no mapa
+      const brazilMap = document.querySelector('#brazilMap');
+      if (brazilMap) {
+        brazilMap.addEventListener('onStateSelected', (event) => {
+          const state = event.detail;
+          console.log('Estado selecionado:', state);
+          // Aqui você pode adicionar a lógica para atualizar as informações do estado
+        });
+      }
+    });
+  </script>
+  <script src="scripts/dashboard.js"></script>
+</body>
+
+</html>
