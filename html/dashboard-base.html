@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Sistema de Saúde Pública</title>
+    <link rel="stylesheet" href="../styles/main.css">
+    <link rel="stylesheet" href="../styles/components.css">
+    <link rel="stylesheet" href="../styles/dashboard.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="../styles/import.css">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="flex h-screen bg-background">
+        <!-- Sidebar -->
+        <!-- Sidebar -->
+        <aside class="w-64 bg-sidebar border-r border-sidebar-border">
+            <div class="p-6">
+                <div class="flex items-center space-x-2">
+                    <i class="fas fa-hospital-alt text-primary h-8 w-8"></i>
+                    <span class="text-xl font-bold text-sidebar-foreground">HealthShield</span>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <ul class="space-y-1">
+                    <li><a href="dashboard.html" class="nav-item">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zM3 10a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H4a1 1 0 01-1-1v-6zM14 9a1 1 0 00-1 1v6a1 1 0 001 1h2a1 1 0 001-1v-6a1 1 0 00-1-1h-2z" />
+                            </svg>
+                            Dashboard
+                        </a></li>
+                    <li><a href="importacao.html" class="nav-item">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M3 17a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1v-2zM3.293 7.707A1 1 0 014 7h3V5a1 1 0 011-1h4a1 1 0 011 1v6h3a1 1 0 01.707 1.707l-5 5a1 1 0 01-1.414 0l-5-5z" />
+                            </svg>
+                            Importação
+                        </a></li>
+                    <li><a href="estados.html" class="nav-item">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M17.414 2.586a2 2 0 00-2.828 0L7 10.172V13h2.828l7.586-7.586a2 2 0 000-2.828z" />
+                                <path fill-rule="evenodd" d="M2 6a2 2 0 012-2h4a1 1 0 010 2H4v10h10v-4a1 1 0 012 0v4a2 2 0 01-2 2H4a2 2 0 01-2-2V6z" />
+                            </svg>
+                            Estados
+                        </a></li>
+                    <li><a href="hospitais.html" class="nav-item">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M10 2L3 7v11a2 2 0 002 2h10a2 2 0 002-2V7l-7-5z" />
+                                <path d="M8 11h4v2H8v-2zm0-4h4v2H8V7z" />
+                            </svg>
+                            Hospitais
+                        </a></li>
+                    <li><a href="medicos.html" class="nav-item">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M9 6a3 3 0 11-6 0 3 3 0 016 0zM17 6a3 3 0 11-6 0 3 3 0 016 0zM12.93 17c.046-.327.07-.66.07-1a6.97 6.97 0 00-1.5-4.33A5 5 0 0119 16v1h-6.07zM6 11a5 5 0 015 5v1H1v-1a5 5 0 015-5z" />
+                            </svg>
+                            Médicos
+                        </a></li>
+                    <li><a href="pacientes.html" class="nav-item">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v3h8v-3zM6 8a2 2 0 11-4 0 2 2 0 014 0zM16 18v-3a5.972 5.972 0 00-.75-2.906A3.005 3.005 0 0119 15v3h-3zM4.75 12.094A5.973 5.973 0 004 15v3H1v-3a3 3 0 013.75-2.906z" />
+                            </svg>
+                            Pacientes
+                        </a></li>
+                    <li><a href="cid10.html" class="nav-item">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M9 2a1 1 0 000 2h2a1 1 0 100-2H9z" />
+                                <path fill-rule="evenodd" d="M4 5a2 2 0 012-2 3 3 0 003 3h2a3 3 0 003-3 2 2 0 012 2v11a2 2 0 01-2 2H6a2 2 0 01-2-2V5zm3 4a1 1 0 000 2h.01a1 1 0 100-2H7zm3 0a1 1 0 000 2h3a1 1 0 100-2h-3zm-3 4a1 1 0 100 2h.01a1 1 0 100-2H7zm3 0a1 1 0 100 2h3a1 1 0 100-2h-3z" />
+                            </svg>
+                            CID-10
+                        </a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <div class="flex-1 flex flex-col overflow-hidden">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-content">
+                    <h1 class="header-title">Dashboard</h1>
+                    <div class="header-actions">
+                        <button class="btn btn-outline">Sair</button>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Main Content -->
+            <main class="main-content">
+                <!-- Stats Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <span class="stat-title">Pacientes Ativos</span>
+                            <svg class="stat-icon text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197m13.5-9a2.5 2.5 0 11-5 0 2.5 2.5 0 015 0z" />
+                            </svg>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-value">24.847</div>
+                            <div class="stat-change positive">
+                                <svg class="trend-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+                                </svg>
+                                <span>+12%</span>
+                                <span class="stat-period">vs mês anterior</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <span class="stat-title">Hospitais Integrados</span>
+                            <svg class="stat-icon text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                            </svg>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-value">1.247</div>
+                            <div class="stat-change positive">
+                                <svg class="trend-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+                                </svg>
+                                <span>+3%</span>
+                                <span class="stat-period">vs mês anterior</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <span class="stat-title">Taxa de Ocupação</span>
+                            <svg class="stat-icon text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0h4" />
+                            </svg>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-value">78%</div>
+                            <div class="stat-change negative">
+                                <svg class="trend-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 17h8m0 0V9m0 8l-8-8-4 4-6-6" />
+                                </svg>
+                                <span>-5%</span>
+                                <span class="stat-period">vs mês anterior</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <span class="stat-title">Registros Processados</span>
+                            <svg class="stat-icon text-purple-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                            </svg>
+                        </div>
+                        <div class="stat-content">
+                            <div class="stat-value">156.892</div>
+                            <div class="stat-change positive">
+                                <svg class="trend-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+                                </svg>
+                                <span>+18%</span>
+                                <span class="stat-period">vs mês anterior</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Map Section -->
+                <div class="map-section">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">Mapa Interativo do Brasil</h3>
+                            <p class="card-description">Clique nos estados para visualizar dados detalhados</p>
+                            <div class="map-controls">
+                                <div class="control-group">
+                                    <label for="mapMetric">Visualizar:</label>
+                                    <select id="mapMetric" class="select">
+                                        <option value="patients">Pacientes</option>
+                                        <option value="hospitals">Hospitais</option>
+                                        <option value="doctors">Médicos</option>
+                                        <option value="occupancy">Taxa de Ocupação</option>
+                                    </select>
+                                </div>
+                                <div class="control-group">
+                                    <input type="text" id="stateSearch" class="input" placeholder="Buscar estado...">
+                                </div>
+                                <button id="themeToggle" class="btn btn-outline">🌙</button>
+                            </div>
+                        </div>
+                        <div class="card-content">
+                            <div class="map-container">
+                                <div id="brazilMap"></div>
+                                <div id="tooltip" class="map-tooltip"></div>
+                            </div>
+                            <div id="stateInfo" class="state-info">
+                                <h4>Selecione um estado no mapa</h4>
+                                <p>Clique em qualquer estado para visualizar informações detalhadas sobre a saúde pública na região.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts Row -->
+                <div class="charts-grid">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">Qualidade dos Dados</h3>
+                            <p class="card-description">Status da padronização dos dados</p>
+                        </div>
+                        <div class="card-content">
+                            <div class="progress-item">
+                                <div class="progress-header">
+                                    <span>Dados Padronizados</span>
+                                    <span class="text-green-500">87%</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 87%"></div>
+                                </div>
+                            </div>
+                            <div class="progress-item">
+                                <div class="progress-header">
+                                    <span>Dados com Erros</span>
+                                    <span class="text-red-500">13%</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill error" style="width: 13%"></div>
+                                </div>
+                            </div>
+                            <div class="alert">
+                                <svg class="alert-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.732 16.5c-.77.833.192 2.5 1.732 2.5z" />
+                                </svg>
+                                <span>2.847 registros necessitam revisão</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">Visão Regional</h3>
+                            <p class="card-description">Estados com maior demanda</p>
+                        </div>
+                        <div class="card-content">
+                            <div class="regional-list">
+                                <div class="regional-item">
+                                    <span class="regional-name">São Paulo</span>
+                                    <div class="regional-progress">
+                                        <div class="progress-bar small">
+                                            <div class="progress-fill" style="width: 90%"></div>
+                                        </div>
+                                        <span class="regional-percent">90%</span>
+                                    </div>
+                                </div>
+                                <div class="regional-item">
+                                    <span class="regional-name">Rio de Janeiro</span>
+                                    <div class="regional-progress">
+                                        <div class="progress-bar small">
+                                            <div class="progress-fill" style="width: 80%"></div>
+                                        </div>
+                                        <span class="regional-percent">80%</span>
+                                    </div>
+                                </div>
+                                <div class="regional-item">
+                                    <span class="regional-name">Minas Gerais</span>
+                                    <div class="regional-progress">
+                                        <div class="progress-bar small">
+                                            <div class="progress-fill" style="width: 70%"></div>
+                                        </div>
+                                        <span class="regional-percent">70%</span>
+                                    </div>
+                                </div>
+                                <div class="regional-item">
+                                    <span class="regional-name">Bahia</span>
+                                    <div class="regional-progress">
+                                        <div class="progress-bar small">
+                                            <div class="progress-fill" style="width: 60%"></div>
+                                        </div>
+                                        <span class="regional-percent">60%</span>
+                                    </div>
+                                </div>
+                                <div class="regional-item">
+                                    <span class="regional-name">Paraná</span>
+                                    <div class="regional-progress">
+                                        <div class="progress-bar small">
+                                            <div class="progress-fill" style="width: 50%"></div>
+                                        </div>
+                                        <span class="regional-percent">50%</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tables Row -->
+                <div class="tables-grid">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">Hospitais com Maior Demanda</h3>
+                            <p class="card-description">Top 5 hospitais por número de pacientes</p>
+                        </div>
+                        <div class="card-content">
+                            <div class="ranking-list">
+                                <div class="ranking-item">
+                                    <div class="ranking-info">
+                                        <span class="ranking-badge">1</span>
+                                        <div class="ranking-details">
+                                            <p class="ranking-name">Hospital das Clínicas - SP</p>
+                                            <p class="ranking-subtitle">2847 pacientes</p>
+                                        </div>
+                                    </div>
+                                    <div class="ranking-value">
+                                        <p class="ranking-number">92%</p>
+                                        <p class="ranking-label">ocupação</p>
+                                    </div>
+                                </div>
+                                <div class="ranking-item">
+                                    <div class="ranking-info">
+                                        <span class="ranking-badge">2</span>
+                                        <div class="ranking-details">
+                                            <p class="ranking-name">Hospital São Paulo</p>
+                                            <p class="ranking-subtitle">2156 pacientes</p>
+                                        </div>
+                                    </div>
+                                    <div class="ranking-value">
+                                        <p class="ranking-number">87%</p>
+                                        <p class="ranking-label">ocupação</p>
+                                    </div>
+                                </div>
+                                <div class="ranking-item">
+                                    <div class="ranking-info">
+                                        <span class="ranking-badge">3</span>
+                                        <div class="ranking-details">
+                                            <p class="ranking-name">Hospital Albert Einstein</p>
+                                            <p class="ranking-subtitle">1923 pacientes</p>
+                                        </div>
+                                    </div>
+                                    <div class="ranking-value">
+                                        <p class="ranking-number">84%</p>
+                                        <p class="ranking-label">ocupação</p>
+                                    </div>
+                                </div>
+                                <div class="ranking-item">
+                                    <div class="ranking-info">
+                                        <span class="ranking-badge">4</span>
+                                        <div class="ranking-details">
+                                            <p class="ranking-name">Hospital Sírio-Libanês</p>
+                                            <p class="ranking-subtitle">1756 pacientes</p>
+                                        </div>
+                                    </div>
+                                    <div class="ranking-value">
+                                        <p class="ranking-number">81%</p>
+                                        <p class="ranking-label">ocupação</p>
+                                    </div>
+                                </div>
+                                <div class="ranking-item">
+                                    <div class="ranking-info">
+                                        <span class="ranking-badge">5</span>
+                                        <div class="ranking-details">
+                                            <p class="ranking-name">Hospital Israelita</p>
+                                            <p class="ranking-subtitle">1634 pacientes</p>
+                                        </div>
+                                    </div>
+                                    <div class="ranking-value">
+                                        <p class="ranking-number">79%</p>
+                                        <p class="ranking-label">ocupação</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">Principais CID-10</h3>
+                            <p class="card-description">Doenças mais frequentes no sistema</p>
+                        </div>
+                        <div class="card-content">
+                            <div class="ranking-list">
+                                <div class="ranking-item">
+                                    <div class="ranking-info">
+                                        <span class="ranking-badge">1</span>
+                                        <div class="ranking-details">
+                                            <p class="ranking-name">J44.1</p>
+                                            <p class="ranking-subtitle">DPOC com exacerbação aguda</p>
+                                        </div>
+                                    </div>
+                                    <div class="ranking-value">
+                                        <p class="ranking-number">3.247</p>
+                                        <p class="ranking-label">casos</p>
+                                    </div>
+                                </div>
+                                <div class="ranking-item">
+                                    <div class="ranking-info">
+                                        <span class="ranking-badge">2</span>
+                                        <div class="ranking-details">
+                                            <p class="ranking-name">I25.9</p>
+                                            <p class="ranking-subtitle">Doença isquêmica crônica do coração</p>
+                                        </div>
+                                    </div>
+                                    <div class="ranking-value">
+                                        <p class="ranking-number">2.856</p>
+                                        <p class="ranking-label">casos</p>
+                                    </div>
+                                </div>
+                                <div class="ranking-item">
+                                    <div class="ranking-info">
+                                        <span class="ranking-badge">3</span>
+                                        <div class="ranking-details">
+                                            <p class="ranking-name">E11.9</p>
+                                            <p class="ranking-subtitle">Diabetes mellitus tipo 2</p>
+                                        </div>
+                                    </div>
+                                    <div class="ranking-value">
+                                        <p class="ranking-number">2.634</p>
+                                        <p class="ranking-label">casos</p>
+                                    </div>
+                                </div>
+                                <div class="ranking-item">
+                                    <div class="ranking-info">
+                                        <span class="ranking-badge">4</span>
+                                        <div class="ranking-details">
+                                            <p class="ranking-name">I10</p>
+                                            <p class="ranking-subtitle">Hipertensão essencial</p>
+                                        </div>
+                                    </div>
+                                    <div class="ranking-value">
+                                        <p class="ranking-number">2.423</p>
+                                        <p class="ranking-label">casos</p>
+                                    </div>
+                                </div>
+                                <div class="ranking-item">
+                                    <div class="ranking-info">
+                                        <span class="ranking-badge">5</span>
+                                        <div class="ranking-details">
+                                            <p class="ranking-name">N18.6</p>
+                                            <p class="ranking-subtitle">Doença renal crônica</p>
+                                        </div>
+                                    </div>
+                                    <div class="ranking-value">
+                                        <p class="ranking-number">2.187</p>
+                                        <p class="ranking-label">casos</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="node_modules/brazil-map/dist/brazil-map.umd.min.js"></script>
+    <script src="../scripts/dashboard-base.js"></script>
+    <script src="../scripts/import-base.js"></script>
+</body>
+
+</html>
